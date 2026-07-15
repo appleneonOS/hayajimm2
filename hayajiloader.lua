@@ -55,7 +55,7 @@ DiscordSection:CreateButton({
 	Title = "📋 Copy Discord",
 	Desc = "Copy Discord invite to clipboard",
 	Callback = function()
-		setclipboard("https://discord.gg/hayaji") -- Replace with your actual Discord link
+		setclipboard("https://discord.gg/yjbmqx4FRt")
 		WindUI:SendNotification({
 			Title = "Hayaji Hub",
 			Desc = "✅ Discord link copied to clipboard!",
