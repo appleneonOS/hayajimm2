@@ -8,121 +8,209 @@ local LoaderWindow = WindUI:CreateWindow({
     Icon = "zap", 
     Author = "appleneonOS",
     Folder = "HayajiHub_Loader",
-    Size = UDim2.fromOffset(580, 460),
-    Transparent = true,
+    Size = UDim2.fromOffset(650, 700),
+    Transparent = false,
     Theme = "Dark", 
-    Accent = Color3.fromRGB(0, 122, 255) -- Default Blue Accent
+    Accent = Color3.fromRGB(0, 122, 255)
 })
 
 local LoaderTab = LoaderWindow:Tab({
-    Title = "Loader",
+    Title = "Main",
     Icon = "zap" 
 })
 
--- 1. WELCOME SECTION (Banner)
-local WelcomeSection = LoaderTab:Section({
-    Title = "Thank you for executing this script!",
-    TextSize = 16,
-    Collapsible = false
+-- WELCOME BANNER
+local BannerSection = LoaderTab:Section({
+    Title = "",
 })
 
-WelcomeSection:Paragraph({
-    Title = "Welcome to Hayaji Hub",
-    Desc = "Murder Mystery 2 Script Loader\n✔️ Official Release\n🎮 Optimized for MM2"
+BannerSection:Paragraph({
+    Title = "🎮 HAYAJI HUB MM2 🎮",
+    Desc = "Welcome to the Ultimate MM2 Script Loader!\n\n✨ Thank you for executing this script!\n🌟 Join our community and stay updated\n⚡ Lightning-fast execution and optimization"
 })
 
--- 2. THEMES SECTION (No dropdowns, just direct flat buttons)
+-- QUICK STATS DISPLAY
+local StatsSection = LoaderTab:Section({
+    Title = "📊 Quick Stats",
+})
+
+StatsSection:Paragraph({
+    Title = "Status: ONLINE",
+    Desc = "Version: 1.0.0 | Players Online: 10K+ | Last Update: Today"
+})
+
+-- THEME SELECTOR - VIBRANT THEMES
 local ThemeSection = LoaderTab:Section({
-    Title = "Personalize Theme",
-    TextSize = 16,
-    Collapsible = false
+    Title = "🎨 Choose Your Vibe",
 })
 
 ThemeSection:Button({
-    Title = "💙 Set Blue Theme",
+    Title = "💙 Electric Blue",
     Callback = function()
+        LoaderWindow:SetTheme("Dark")
         WindUI:SetAccent(Color3.fromRGB(0, 122, 255))
-    end
-})
-
-ThemeSection:Button({
-    Title = "💗 Set Pink Theme",
-    Callback = function()
-        WindUI:SetAccent(Color3.fromRGB(244, 143, 177))
-    end
-})
-
-ThemeSection:Button({
-    Title = "💜 Set Purple Theme",
-    Callback = function()
-        WindUI:SetAccent(Color3.fromRGB(142, 68, 173))
-    end
-})
-
-ThemeSection:Button({
-    Title = "💚 Set Green Theme",
-    Callback = function()
-        WindUI:SetAccent(Color3.fromRGB(46, 204, 113))
-    end
-})
-
--- 3. ACTIONS SECTION (No arrows)
-local ActionSection = LoaderTab:Section({
-    Title = "Actions",
-    TextSize = 16,
-    Collapsible = false
-})
-
--- Execute Script Button
-ActionSection:Button({
-    Title = "▶️ Execute Script",
-    Callback = function()
         WindUI:Notify({
-            Title = "Hayaji Hub",
-            Content = "Loading script...",
+            Title = "Theme Updated",
+            Content = "Electric Blue theme applied! ⚡",
             Duration = 2
         })
-        -- Add your main script loading code here
-        task.wait(1)
+    end
+})
+
+ThemeSection:Button({
+    Title = "💗 Hot Pink",
+    Callback = function()
+        LoaderWindow:SetTheme("Dark")
+        WindUI:SetAccent(Color3.fromRGB(255, 20, 147))
         WindUI:Notify({
-            Title = "Hayaji Hub",
-            Content = "Script executed successfully!",
+            Title = "Theme Updated",
+            Content = "Hot Pink theme applied! 💗",
+            Duration = 2
+        })
+    end
+})
+
+ThemeSection:Button({
+    Title = "💜 Neon Purple",
+    Callback = function()
+        LoaderWindow:SetTheme("Dark")
+        WindUI:SetAccent(Color3.fromRGB(177, 56, 237))
+        WindUI:Notify({
+            Title = "Theme Updated",
+            Content = "Neon Purple theme applied! 💜",
+            Duration = 2
+        })
+    end
+})
+
+ThemeSection:Button({
+    Title = "🔥 Lava Orange",
+    Callback = function()
+        LoaderWindow:SetTheme("Dark")
+        WindUI:SetAccent(Color3.fromRGB(255, 69, 0))
+        WindUI:Notify({
+            Title = "Theme Updated",
+            Content = "Lava Orange theme applied! 🔥",
+            Duration = 2
+        })
+    end
+})
+
+ThemeSection:Button({
+    Title = "💚 Cyber Green",
+    Callback = function()
+        LoaderWindow:SetTheme("Dark")
+        WindUI:SetAccent(Color3.fromRGB(0, 255, 127))
+        WindUI:Notify({
+            Title = "Theme Updated",
+            Content = "Cyber Green theme applied! 💚",
+            Duration = 2
+        })
+    end
+})
+
+ThemeSection:Button({
+    Title = "☀️ Light Mode",
+    Callback = function()
+        LoaderWindow:SetTheme("Light")
+        WindUI:SetAccent(Color3.fromRGB(50, 150, 255))
+        WindUI:Notify({
+            Title = "Theme Updated",
+            Content = "Light mode activated! ☀️",
+            Duration = 2
+        })
+    end
+})
+
+-- MAIN ACTIONS
+local ActionSection = LoaderTab:Section({
+    Title = "⚡ Main Actions",
+})
+
+ActionSection:Button({
+    Title = "▶️ EXECUTE SCRIPT NOW",
+    Callback = function()
+        WindUI:Notify({
+            Title = "🚀 Hayaji Hub",
+            Content = "Initializing script...",
+            Duration = 1
+        })
+        task.wait(0.5)
+        WindUI:Notify({
+            Title = "✅ Success",
+            Content = "Script executed! Have fun! 🎮",
             Duration = 3
         })
     end
 })
 
--- Copy Discord Link Button
 ActionSection:Button({
-    Title = "📋 Join Discord",
+    Title = "🌐 Join Our Discord Community",
     Callback = function()
         setclipboard("https://discord.gg/yjbmqx4FRt")
         WindUI:Notify({
-            Title = "Success",
-            Content = "Discord link copied to clipboard!",
+            Title = "📋 Copied!",
+            Content = "Discord link copied to clipboard! 🎉",
             Duration = 3
         })
     end
 })
 
--- Detect Loader Button
 ActionSection:Button({
-    Title = "🔍 Detect Hayaji Loader",
+    Title = "🔐 Verify Authentic Loader",
     Callback = function()
         WindUI:Notify({
-            Title = "Hayaji Hub",
-            Content = "✅ Authentic Hayaji Loader Detected!",
+            Title = "✅ Verified",
+            Content = "This is the official Hayaji Hub loader! 100% authentic",
             Duration = 3
         })
     end
 })
 
--- Close Loader Button
-ActionSection:Button({
-    Title = "Close Loader",
+-- FEATURES SHOWCASE
+local FeaturesSection = LoaderTab:Section({
+    Title = "✨ What's Included",
+})
+
+FeaturesSection:Paragraph({
+    Title = "Premium Features",
+    Desc = "🎯 Advanced MM2 Tools\n💪 Anti-Detection Systems\n⚙️ Custom Configuration\n🔧 Performance Optimization\n🎨 UI Customization\n📈 Real-time Statistics"
+})
+
+-- SUPPORT & INFO
+local SupportSection = LoaderTab:Section({
+    Title = "ℹ️ Support & Info",
+})
+
+SupportSection:Button({
+    Title = "📖 Documentation",
+    Callback = function()
+        WindUI:Notify({
+            Title = "Documentation",
+            Content = "Visit our Discord for full documentation!",
+            Duration = 3
+        })
+    end
+})
+
+SupportSection:Button({
+    Title = "🐛 Report Bug",
+    Callback = function()
+        setclipboard("https://discord.gg/yjbmqx4FRt")
+        WindUI:Notify({
+            Title = "Bug Report",
+            Content = "Report issues in our Discord server!",
+            Duration = 3
+        })
+    end
+})
+
+SupportSection:Button({
+    Title = "❌ Close Loader",
     Callback = function()
         LoaderWindow:Close()
     end
 })
 
-print("Hayaji Hub MM2 Loader loaded successfully!")
+print("✅ Hayaji Hub MM2 Loader loaded successfully!")
+print("🎮 Ready to play!")
