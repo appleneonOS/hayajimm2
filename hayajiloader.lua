@@ -1,6 +1,5 @@
 -- Hayaji Hub Loader - MM2 Edition
 -- Made for appleneonOS
--- Sasuke-themed MM2 Script Loader
 
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -30,7 +29,7 @@ local MainTab = Window:CreateTab({
 	Icon = "rbxassetid://7734073147"
 })
 
--- Banner Section with Sasuke Image
+-- Banner Section
 local BannerSection = MainTab:CreateSection({
 	Title = "Welcome to Hayaji Hub"
 })
@@ -38,12 +37,6 @@ local BannerSection = MainTab:CreateSection({
 BannerSection:CreateLabel({
 	Title = "Thank you for executing this script!",
 	Desc = "Join our Discord community"
-})
-
--- Sasuke Image Display (using a placeholder, replace with actual Sasuke image ID)
-BannerSection:CreateLabel({
-	Title = "🔥 Sasuke Theme 🔥",
-	Desc = "Execute scripts with style"
 })
 
 -- Discord Section
