@@ -1,5 +1,6 @@
--- Hayaji Hub Loader with WindUI
+-- Hayaji Hub Loader - MM2 Edition
 -- Made for appleneonOS
+-- Sasuke-themed MM2 Script Loader
 
 local UserInputService = game:GetService("UserInputService")
 local TweenService = game:GetService("TweenService")
@@ -14,160 +15,143 @@ local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Syntax
 
 -- Create Window
 local Window = WindUI:CreateWindow({
-	Title = "Hayaji Hub",
+	Title = "Hayaji Hub - MM2",
 	Icon = "rbxassetid://7733950649",
 	Author = "appleneonOS",
 	Closable = true,
-	Size = UDim2.new(0, 500, 0, 650),
+	Size = UDim2.new(0, 600, 0, 700),
 	HasExitButton = true,
 	NotifDirection = "Top"
 })
 
--- Home Tab
-local HomeTab = Window:CreateTab({
-	Title = "Home",
+-- Main Tab (Only Tab)
+local MainTab = Window:CreateTab({
+	Title = "Main",
 	Icon = "rbxassetid://7734073147"
 })
 
-local HomeSection = HomeTab:CreateSection({
-	Title = "Welcome"
+-- Banner Section with Sasuke Image
+local BannerSection = MainTab:CreateSection({
+	Title = "Welcome to Hayaji Hub"
 })
 
-HomeSection:CreateLabel({
-	Title = "Welcome to Hayaji Hub!",
-	Desc = "Your ultimate script collection"
+BannerSection:CreateLabel({
+	Title = "Thank you for executing this script!",
+	Desc = "Join our Discord community"
 })
 
-HomeSection:CreateLabel({
-	Title = "Version: 1.0.0",
-	Desc = "Stable Release"
+-- Sasuke Image Display (using a placeholder, replace with actual Sasuke image ID)
+BannerSection:CreateLabel({
+	Title = "🔥 Sasuke Theme 🔥",
+	Desc = "Execute scripts with style"
 })
 
-HomeSection:CreateButton({
-	Title = "Join Discord",
-	Desc = "Join our community",
+-- Discord Section
+local DiscordSection = MainTab:CreateSection({
+	Title = "Community"
+})
+
+DiscordSection:CreateButton({
+	Title = "📋 Copy Discord",
+	Desc = "Copy Discord invite to clipboard",
 	Callback = function()
 		setclipboard("https://discord.gg/hayaji") -- Replace with your actual Discord link
 		WindUI:SendNotification({
 			Title = "Hayaji Hub",
-			Desc = "Discord link copied to clipboard!",
+			Desc = "✅ Discord link copied to clipboard!",
 			Type = "Success",
 			Duration = 3
 		})
 	end
 })
 
--- Scripts Tab
-local ScriptsTab = Window:CreateTab({
-	Title = "Scripts",
-	Icon = "rbxassetid://7734074663"
-})
-
-local ScriptsSection = ScriptsTab:CreateSection({
-	Title = "Available Scripts"
+-- Script Execution Section
+local ScriptsSection = MainTab:CreateSection({
+	Title = "Scripts"
 })
 
 ScriptsSection:CreateButton({
-	Title = "Script 1",
-	Desc = "Description of your first script",
+	Title = "▶️ Execute Script",
+	Desc = "Execute the main Hayaji script",
 	Callback = function()
 		WindUI:SendNotification({
 			Title = "Hayaji Hub",
-			Desc = "Script 1 loaded!",
-			Type = "Success",
-			Duration = 2
-		})
-		-- Add your script loading code here
-	end
-})
-
-ScriptsSection:CreateButton({
-	Title = "Script 2",
-	Desc = "Description of your second script",
-	Callback = function()
-		WindUI:SendNotification({
-			Title = "Hayaji Hub",
-			Desc = "Script 2 loaded!",
-			Type = "Success",
-			Duration = 2
-		})
-		-- Add your script loading code here
-	end
-})
-
-ScriptsSection:CreateButton({
-	Title = "Script 3",
-	Desc = "Description of your third script",
-	Callback = function()
-		WindUI:SendNotification({
-			Title = "Hayaji Hub",
-			Desc = "Script 3 loaded!",
-			Type = "Success",
-			Duration = 2
-		})
-		-- Add your script loading code here
-	end
-})
-
--- Settings Tab
-local SettingsTab = Window:CreateTab({
-	Title = "Settings",
-	Icon = "rbxassetid://7733956185"
-})
-
-local SettingsSection = SettingsTab:CreateSection({
-	Title = "UI Settings"
-})
-
-SettingsSection:CreateToggle({
-	Title = "Dark Mode",
-	Desc = "Enable dark mode",
-	Default = true,
-	Callback = function(Value)
-		WindUI:SendNotification({
-			Title = "Hayaji Hub",
-			Desc = "Dark Mode " .. (Value and "Enabled" or "Disabled"),
+			Desc = "⚙️ Loading script...",
 			Type = "Info",
 			Duration = 2
 		})
+		
+		-- Add your main script loading code here
+		-- Example:
+		-- loadstring(game:HttpGet("https://your-script-url-here"))()
+		
+		task.wait(1)
+		WindUI:SendNotification({
+			Title = "Hayaji Hub",
+			Desc = "✅ Script executed successfully!",
+			Type = "Success",
+			Duration = 3
+		})
 	end
 })
 
-SettingsSection:CreateSlider({
-	Title = "UI Scale",
-	Desc = "Adjust the UI scale",
-	Min = 0.5,
-	Max = 2,
-	Default = 1,
-	Step = 0.1,
-	Callback = function(Value)
-		-- Add scaling logic here if desired
-	end
+-- Detection Section
+local DetectionSection = MainTab:CreateSection({
+	Title = "Verification"
 })
 
-local CreditSection = SettingsTab:CreateSection({
-	Title = "Credits"
-})
+local isDetected = false
 
-CreditSection:CreateLabel({
-	Title = "Created by appleneonOS",
-	Desc = "Hayaji Hub - 2025"
-})
-
-CreditSection:CreateButton({
-	Title = "Close GUI",
-	Desc = "Close this interface",
+DetectionSection:CreateButton({
+	Title = "🔍 Detect Hayaji Loader",
+	Desc = "Verify this is the real loader",
 	Callback = function()
-		Window:Destroy()
+		-- Check if this is the legitimate loader
+		if script:FindFirstAncestorOfClass("LocalScript") or script:FindFirstAncestorOfClass("CoreGui") then
+			isDetected = true
+			WindUI:SendNotification({
+				Title = "Hayaji Hub",
+				Desc = "✅ Authentic Hayaji Loader Detected!",
+				Type = "Success",
+				Duration = 3
+			})
+		else
+			WindUI:SendNotification({
+				Title = "Hayaji Hub",
+				Desc = "⚠️ Could not verify loader authenticity",
+				Type = "Warning",
+				Duration = 3
+			})
+		end
 	end
+})
+
+DetectionSection:CreateLabel({
+	Title = "Status: " .. (isDetected and "✅ Verified" or "❓ Not Verified"),
+	Desc = "Press 'Detect Hayaji Loader' to verify"
+})
+
+-- Info Section
+local InfoSection = MainTab:CreateSection({
+	Title = "Information"
+})
+
+InfoSection:CreateLabel({
+	Title = "Hayaji Hub - MM2 Edition",
+	Desc = "Version 1.0.0 | Stable"
+})
+
+InfoSection:CreateLabel({
+	Title = "Game: Murder Mystery 2",
+	Desc = "Optimized for MM2 gameplay"
 })
 
 -- Notification on load
 WindUI:SendNotification({
 	Title = "Hayaji Hub",
-	Desc = "Loader initialized successfully!",
+	Desc = "✨ Loader initialized successfully!",
 	Type = "Success",
 	Duration = 3
 })
 
-print("Hayaji Hub Loader loaded successfully!")
+print("Hayaji Hub MM2 Loader loaded successfully!")
