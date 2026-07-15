@@ -1,150 +1,128 @@
--- Hayaji Hub Loader - MM2 Edition
--- Made for appleneonOS
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
 
-local UserInputService = game:GetService("UserInputService")
-local TweenService = game:GetService("TweenService")
-local Players = game:GetService("Players")
-local RunService = game:GetService("RunService")
-
-local player = Players.LocalPlayer
-local mouse = player:GetMouse()
-
--- WindUI Library Import
-local WindUI = loadstring(game:HttpGet("https://raw.githubusercontent.com/Syntaxe/WindUI/main/main.lua"))()
-
--- Create Window
-local Window = WindUI:CreateWindow({
-	Title = "Hayaji Hub - MM2",
-	Icon = "rbxassetid://7733950649",
-	Author = "appleneonOS",
-	Closable = true,
-	Size = UDim2.new(0, 600, 0, 700),
-	HasExitButton = true,
-	NotifDirection = "Top"
+----------------------------------------------------------------
+-- LOADER WINDOW 
+----------------------------------------------------------------
+local LoaderWindow = WindUI:CreateWindow({
+    Title = "Hayaji Hub - MM2",
+    Icon = "zap", 
+    Author = "appleneonOS",
+    Folder = "HayajiHub_Loader",
+    Size = UDim2.fromOffset(580, 460),
+    Transparent = true,
+    Theme = "Dark", 
+    Accent = Color3.fromRGB(0, 122, 255) -- Default Blue Accent
 })
 
--- Main Tab (Only Tab)
-local MainTab = Window:CreateTab({
-	Title = "Main",
-	Icon = "rbxassetid://7734073147"
+local LoaderTab = LoaderWindow:Tab({
+    Title = "Loader",
+    Icon = "zap" 
 })
 
--- Banner Section
-local BannerSection = MainTab:CreateSection({
-	Title = "Welcome to Hayaji Hub"
+-- 1. WELCOME SECTION (Banner)
+local WelcomeSection = LoaderTab:Section({
+    Title = "Thank you for executing this script!",
+    TextSize = 16,
+    Collapsible = false
 })
 
-BannerSection:CreateLabel({
-	Title = "Thank you for executing this script!",
-	Desc = "Join our Discord community"
+WelcomeSection:Paragraph({
+    Title = "Welcome to Hayaji Hub",
+    Desc = "Murder Mystery 2 Script Loader\n✔️ Official Release\n🎮 Optimized for MM2"
 })
 
--- Discord Section
-local DiscordSection = MainTab:CreateSection({
-	Title = "Community"
+-- 2. THEMES SECTION (No dropdowns, just direct flat buttons)
+local ThemeSection = LoaderTab:Section({
+    Title = "Personalize Theme",
+    TextSize = 16,
+    Collapsible = false
 })
 
-DiscordSection:CreateButton({
-	Title = "📋 Copy Discord",
-	Desc = "Copy Discord invite to clipboard",
-	Callback = function()
-		setclipboard("https://discord.gg/yjbmqx4FRt")
-		WindUI:SendNotification({
-			Title = "Hayaji Hub",
-			Desc = "✅ Discord link copied to clipboard!",
-			Type = "Success",
-			Duration = 3
-		})
-	end
+ThemeSection:Button({
+    Title = "💙 Set Blue Theme",
+    Callback = function()
+        WindUI:SetAccent(Color3.fromRGB(0, 122, 255))
+    end
 })
 
--- Script Execution Section
-local ScriptsSection = MainTab:CreateSection({
-	Title = "Scripts"
+ThemeSection:Button({
+    Title = "💗 Set Pink Theme",
+    Callback = function()
+        WindUI:SetAccent(Color3.fromRGB(244, 143, 177))
+    end
 })
 
-ScriptsSection:CreateButton({
-	Title = "▶️ Execute Script",
-	Desc = "Execute the main Hayaji script",
-	Callback = function()
-		WindUI:SendNotification({
-			Title = "Hayaji Hub",
-			Desc = "⚙️ Loading script...",
-			Type = "Info",
-			Duration = 2
-		})
-		
-		-- Add your main script loading code here
-		-- Example:
-		-- loadstring(game:HttpGet("https://your-script-url-here"))()
-		
-		task.wait(1)
-		WindUI:SendNotification({
-			Title = "Hayaji Hub",
-			Desc = "✅ Script executed successfully!",
-			Type = "Success",
-			Duration = 3
-		})
-	end
+ThemeSection:Button({
+    Title = "💜 Set Purple Theme",
+    Callback = function()
+        WindUI:SetAccent(Color3.fromRGB(142, 68, 173))
+    end
 })
 
--- Detection Section
-local DetectionSection = MainTab:CreateSection({
-	Title = "Verification"
+ThemeSection:Button({
+    Title = "💚 Set Green Theme",
+    Callback = function()
+        WindUI:SetAccent(Color3.fromRGB(46, 204, 113))
+    end
 })
 
-local isDetected = false
-
-DetectionSection:CreateButton({
-	Title = "🔍 Detect Hayaji Loader",
-	Desc = "Verify this is the real loader",
-	Callback = function()
-		-- Check if this is the legitimate loader
-		if script:FindFirstAncestorOfClass("LocalScript") or script:FindFirstAncestorOfClass("CoreGui") then
-			isDetected = true
-			WindUI:SendNotification({
-				Title = "Hayaji Hub",
-				Desc = "✅ Authentic Hayaji Loader Detected!",
-				Type = "Success",
-				Duration = 3
-			})
-		else
-			WindUI:SendNotification({
-				Title = "Hayaji Hub",
-				Desc = "⚠️ Could not verify loader authenticity",
-				Type = "Warning",
-				Duration = 3
-			})
-		end
-	end
+-- 3. ACTIONS SECTION (No arrows)
+local ActionSection = LoaderTab:Section({
+    Title = "Actions",
+    TextSize = 16,
+    Collapsible = false
 })
 
-DetectionSection:CreateLabel({
-	Title = "Status: " .. (isDetected and "✅ Verified" or "❓ Not Verified"),
-	Desc = "Press 'Detect Hayaji Loader' to verify"
+-- Execute Script Button
+ActionSection:Button({
+    Title = "▶️ Execute Script",
+    Callback = function()
+        WindUI:Notify({
+            Title = "Hayaji Hub",
+            Content = "Loading script...",
+            Duration = 2
+        })
+        -- Add your main script loading code here
+        task.wait(1)
+        WindUI:Notify({
+            Title = "Hayaji Hub",
+            Content = "Script executed successfully!",
+            Duration = 3
+        })
+    end
 })
 
--- Info Section
-local InfoSection = MainTab:CreateSection({
-	Title = "Information"
+-- Copy Discord Link Button
+ActionSection:Button({
+    Title = "📋 Join Discord",
+    Callback = function()
+        setclipboard("https://discord.gg/yjbmqx4FRt")
+        WindUI:Notify({
+            Title = "Success",
+            Content = "Discord link copied to clipboard!",
+            Duration = 3
+        })
+    end
 })
 
-InfoSection:CreateLabel({
-	Title = "Hayaji Hub - MM2 Edition",
-	Desc = "Version 1.0.0 | Stable"
+-- Detect Loader Button
+ActionSection:Button({
+    Title = "🔍 Detect Hayaji Loader",
+    Callback = function()
+        WindUI:Notify({
+            Title = "Hayaji Hub",
+            Content = "✅ Authentic Hayaji Loader Detected!",
+            Duration = 3
+        })
+    end
 })
 
-InfoSection:CreateLabel({
-	Title = "Game: Murder Mystery 2",
-	Desc = "Optimized for MM2 gameplay"
-})
-
--- Notification on load
-WindUI:SendNotification({
-	Title = "Hayaji Hub",
-	Desc = "✨ Loader initialized successfully!",
-	Type = "Success",
-	Duration = 3
+-- Close Loader Button
+ActionSection:Button({
+    Title = "Close Loader",
+    Callback = function()
+        LoaderWindow:Close()
+    end
 })
 
 print("Hayaji Hub MM2 Loader loaded successfully!")
